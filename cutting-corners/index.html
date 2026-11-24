@@ -56,6 +56,7 @@ body{font-family:var(--sans);font-size:15px;line-height:1.42;-webkit-font-smooth
 .bub.in{background:#FFFFFF;border-top-left-radius:3px}
 .bub.out{background:var(--mine);border-top-right-radius:3px}
 .bub.bank{background:#FFF1EF}
+.bub.user{background:#F4F8FF;border:1px solid #DCE6F7}
 .bub .who{display:block;font-size:12.5px;font-weight:700;margin-bottom:1px}
 .bub small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
 .bub .read{display:block;text-align:right;font-size:11px;color:#3D7EBB;margin-top:2px}
@@ -185,88 +186,88 @@ const MONTHS = [
   {lens:"Privacy", title:"An ad network wants your users' location data",
    text:"They offer €3,000 a month for the GPS trails of your users. Your terms of service technically allow it. Nobody reads them.",
    opts:[
-    {k:"Sell it all", d:"Easy money. It's in the terms.", cash:6000, monthly:-3000, risk:15, flag:"data", frame:"Results",
+    {voice:["kim","Love FitPal! I run the same route every morning at 6. Feels so safe."], k:"Sell it all", d:"Easy money. It's in the terms.", cash:6000, monthly:-3000, risk:15, flag:"data", frame:"Results",
      out:"The money comes in every month. Users have no idea."},
-    {k:"Only with a clear yes", d:"Ask users to opt in, in plain words. Fewer people, but they agreed.", cash:1500, monthly:-1000, risk:5, frame:"Rules",
+    {push:["daan","A third of the money. Hope a clean conscience pays the rent."], voice:["kim","You actually asked before sharing my data? First app that ever did that."], k:"Only with a clear yes", d:"Ask users to opt in, in plain words. Fewer people, but they agreed.", cash:1500, monthly:-1000, risk:5, frame:"Rules",
      out:"About a third of users say yes. Less money, nothing to hide."},
-    {k:"Say no", d:"Your users' location is not for sale.", trust:6, frame:"Role model",
+    {push:["daan","We just turned down €3,000 a month. Rent is due Friday."], voice:["kim","Saw your line \"we never sell your location\". That's why I picked FitPal."], k:"Say no", d:"Your users' location is not for sale.", trust:6, frame:"Role model",
      out:"No extra money. Some users notice your privacy promise and tell friends."}],
    echo:"In August 2024 the Dutch privacy watchdog fined Uber €290 million for sending European drivers' personal data to the US without enough safeguards.",
    src:"Autoriteit Persoonsgegevens, 26 Aug 2024"},
   {lens:"Wellbeing", title:"Your growth lead wants streaks",
    text:"Add daily streaks and a push message at 23:00: \"Don't lose your 12-day streak!\" Tests show people open the app far more often.",
    opts:[
-    {k:"Streaks + late pushes", d:"Whatever keeps them coming back.", users:15, boost:0.04, trust:-3, risk:5, flag:"hook", frame:"Results",
+    {voice:["lotte","Your app pinged me at 23:00 the night before my exam. I opened it anyway. 14-day streak, 5 hours of sleep."], k:"Streaks + late pushes", d:"Whatever keeps them coming back.", users:15, boost:0.04, trust:-3, risk:5, flag:"hook", frame:"Results",
      out:"Daily use explodes. So do the 23:00 opens."},
-    {k:"Streaks with quiet hours", d:"No pushes after 21:00, and one free rest day a week.", users:8, boost:0.02, trust:3, frame:"Role model",
+    {voice:["lotte","The rest day is genius. I'm actually sticking with it this time."], k:"Streaks with quiet hours", d:"No pushes after 21:00, and one free rest day a week.", users:8, boost:0.02, trust:3, frame:"Role model",
      out:"Good growth, and reviews mention the rest day as a plus."},
-    {k:"No streaks", d:"Keep it calm. The app should help, not hook.", trust:4, frame:"Role model",
+    {push:["daan","Our competitor just added streaks. Their downloads doubled this month."], voice:["lotte","Nice app. A bit boring, honestly. My friends all use the one with streaks."], k:"No streaks", d:"Keep it calm. The app should help, not hook.", trust:4, frame:"Role model",
      out:"Slower growth. The users you have stay happy."}],
    echo:"The EU's Digital Fairness Act proposal (November 2026) targets addictive design such as endless scroll. It is not law yet.",
    src:"European Commission proposal, reported by Lovguiden, 11 Nov 2026"},
   {lens:"AI", title:"Your AI coach needs more training photos",
    text:"You have 40,000 progress selfies from users. Training on them would make the coach much better. Asking permission takes time.",
    opts:[
-    {k:"Train on all of them", d:"Quietly. They uploaded them, didn't they?", boost:0.03, risk:20, flag:"faces", frame:"Results",
+    {voice:["yara","The new coach is scary good. It's like it knows exactly what I look like."], k:"Train on all of them", d:"Quietly. They uploaded them, didn't they?", boost:0.03, risk:20, flag:"faces", frame:"Results",
      out:"The coach gets noticeably better. The photos were never meant for this."},
-    {k:"Ask first", d:"Only use photos from people who say yes.", boost:0.015, risk:0, frame:"Rules",
+    {push:["daan","Half the photos, half the improvement. The competitor didn't ask anyone."], voice:["yara","You asked if you could use my photos. I said no, and that was fine. Respect."], k:"Ask first", d:"Only use photos from people who say yes.", boost:0.015, risk:0, frame:"Rules",
      out:"Half the users agree. The coach improves a bit."},
-    {k:"Buy a licensed dataset", d:"Pay for photos of people who agreed to be in it.", cash:-1200, boost:0.02, trust:2, frame:"Role model",
+    {push:["sanne","€1,200 on photos? That was my money. I'd like to see it come back."], voice:["yara","The coach got better and nobody had to hand over their selfies? Nice."], k:"Buy a licensed dataset", d:"Pay for photos of people who agreed to be in it.", cash:-1200, boost:0.02, trust:2, frame:"Role model",
      out:"It costs money, but you can explain it on stage."}],
    echo:"Clearview AI scraped billions of face photos, including of Dutch people, without asking. The Dutch privacy watchdog fined it €30.5 million in 2024.",
    src:"Autoriteit Persoonsgegevens, 2024"},
   {lens:"Inclusion", title:"Launch day: the app doesn't work with screen readers",
    text:"Blind and low-vision users can't use FitPal yet. Fixing the basics takes two weeks. A competitor launches next week.",
    opts:[
-    {k:"Launch now", d:"You're a small team. Speed wins.", users:10, trust:-2, frame:"Results",
+    {voice:["samir","Downloaded FitPal. My screen reader says \"button, button, button\". I'll wait, I guess. Again."], k:"Launch now", d:"You're a small team. Speed wins.", users:10, trust:-2, frame:"Results",
      out:"You beat the competitor by a week. Some users can't get past the first screen."},
-    {k:"Launch now, fix in a month", d:"And say so publicly, with a date.", users:6, cash:-1000, trust:2, frame:"Rules",
+    {voice:["samir","You put a date on the fix. I'll hold you to it."], k:"Launch now, fix in a month", d:"And say so publicly, with a date.", users:6, cash:-1000, trust:2, frame:"Rules",
      out:"A good launch, and people respect the promise."},
-    {k:"Fix it first", d:"Two weeks later, but for everyone.", cash:-500, boost:0.01, trust:6, frame:"Role model",
+    {gamble:{p:0.5, users:-10, who:"daan", text:"The competitor launched first and got all the headlines. We lost users to them. I told you."}, voice:["samir","First fitness app that just works with my screen reader. I'm telling my whole running club."], k:"Fix it first", d:"Two weeks later, but for everyone. The competitor might win the launch.", cash:-1000, boost:0.01, trust:6, frame:"Role model",
      out:"You launch after the competitor. Disability organisations share your app."}],
    echo:"About 1 in 4 adults in the EU has a disability. The European Accessibility Act applies since 28 June 2025; very small businesses (under 10 staff) are exempt for services.",
    src:"Eurostat via Euronews (2024); European Accessibility Act"},
   {lens:"Wellbeing", title:"Too many people cancel the premium trial",
    text:"Your designer has an idea: make cancelling take five screens, ending with \"Are you sure you want to give up on your health?\"",
    opts:[
-    {k:"Five screens and guilt", d:"Most people give up halfway. That's revenue.", cash:4000, trust:-3, risk:15, flag:"trap", frame:"Results",
+    {voice:["emma","It took me 15 minutes to cancel. \"Give up on my health\"? Seriously?"], k:"Five screens and guilt", d:"Most people give up halfway. That's revenue.", cash:4000, trust:-3, risk:15, flag:"trap", frame:"Results",
      out:"Cancellations drop. Angry reviews rise."},
-    {k:"One-click cancel", d:"Cancelling is as easy as signing up.", trust:4, frame:"Rules",
+    {push:["daan","Cancellations are up 30%. I hope trust pays salaries."], voice:["emma","Cancelled in one click. Funny thing: I'll probably come back."], k:"One-click cancel", d:"Cancelling is as easy as signing up.", trust:4, frame:"Rules",
      out:"Some revenue walks away. Nobody feels tricked."},
-    {k:"One click, and a reminder", d:"Plus a message three days before the trial ends.", trust:8, frame:"Role model",
+    {push:["daan","We are literally reminding people to stop paying us."], voice:["emma","You warned me before the trial ended. I decided to stay. First time an app did that."], k:"One click, and a reminder", d:"Plus a message three days before the trial ends.", trust:8, frame:"Role model",
      out:"Fewer accidental payments, and more people choose to stay."}],
    echo:"When EU authorities checked 399 online shops in 2022, 148 of them used at least one manipulative design trick, like fake countdown timers.",
    src:"European Commission, IP/23/418, 30 Jan 2023"},
   {lens:"AI", title:"Marketing wants an AI influencer",
    text:"An AI-generated fitness influencer, 'Mila', costs almost nothing and looks amazing. Followers would think she's real.",
    opts:[
-    {k:"Use Mila, don't say she's AI", d:"Why spoil the magic?", users:12, cash:-500, risk:10, flag:"fake", frame:"Results",
+    {voice:["joris","Mila's routine is my goal. Day 40 of trying to look like her."], k:"Use Mila, don't say she's AI", d:"Why spoil the magic?", users:12, cash:-500, risk:10, flag:"fake", frame:"Results",
      out:"Mila goes viral. Comments ask where she trains."},
-    {k:"Use Mila, labelled as AI", d:"\"Mila is AI-generated\" on every post.", users:8, cash:-500, frame:"Rules",
+    {voice:["joris","Mila is AI? Ha, at least you say so. Still nice tips."], k:"Use Mila, labelled as AI", d:"\"Mila is AI-generated\" on every post.", users:8, cash:-500, frame:"Rules",
      out:"Still a hit. A few people unfollow, most don't care."},
-    {k:"Pay three real students", d:"Real people, real results.", users:8, cash:-1500, trust:5, frame:"Role model",
+    {push:["sanne","Three ambassadors cost triple. Make it work."], voice:["joris","Met one of your ambassadors at the gym. She's legit. Signed up."], k:"Pay three real students", d:"Real people, real results.", users:8, cash:-1500, trust:5, frame:"Role model",
      out:"More expensive, and the ambassadors bring their own friends."}],
    echo:"Under the EU AI Act, AI-generated content such as deepfakes must be labelled as artificial.",
    src:"EU AI Act, Article 50"},
   {lens:"AI", title:"Support is drowning",
    text:"An AI chatbot could answer all customer questions. In tests it sometimes makes up refund rules that don't exist.",
    opts:[
-    {k:"Let the bot do it all", d:"Saves a salary. Good enough.", cash:2500, monthly:-800, trust:-2, risk:10, flag:"bot", frame:"Results",
+    {voice:["noor","Your chat assistant promised me a full refund. Now nobody can find that rule. What's going on?"], k:"Let the bot do it all", d:"Saves a salary. Good enough.", cash:2500, monthly:-800, trust:-2, risk:10, flag:"bot", frame:"Results",
      out:"Support is fast and cheap. Now and then it promises something odd."},
-    {k:"Bot, with a human check", d:"Anything about money or health goes to a person.", cash:1000, monthly:-400, frame:"Role model",
+    {voice:["noor","The bot passed my refund question to a real person. Sorted in a day."], k:"Bot, with a human check", d:"Anything about money or health goes to a person.", cash:1000, monthly:-400, frame:"Role model",
      out:"Most questions are answered in seconds, and the risky ones are checked."},
-    {k:"Keep human support", d:"Slower, but always right.", cash:-600, trust:3, frame:"Rules",
+    {push:["daan","We are paying a salary to answer \"how do I reset my password\"."], voice:["noor","Took a day to get an answer, but a real person got it right."], k:"Keep human support", d:"Slower, always right, and one more salary.", monthly:400, trust:3, frame:"Rules",
      out:"It costs more. Users like talking to a person."}],
    echo:"Air Canada's chatbot invented a refund policy. In February 2024 a Canadian tribunal ordered the airline to pay: you own what your chatbot says.",
    src:"BC Civil Resolution Tribunal, Moffatt v. Air Canada, 2024"},
   {lens:"Planet", title:"A bigger AI model for better tips",
    text:"Retraining a bigger model around the clock would make tips slightly better. It also means a lot more servers.",
    opts:[
-    {k:"Bigger model, 24/7", d:"Best tips on the market.", boost:0.02, monthly:600, trust:-1, frame:"Results",
+    {voice:["sem","Our uni climate group ranked the greenest apps. FitPal is near the bottom."], k:"Bigger model, 24/7", d:"Best tips on the market.", boost:0.02, monthly:600, trust:-1, frame:"Results",
      out:"Tips get a little better. The server bill gets a lot bigger."},
-    {k:"Smaller model, weekly", d:"Good enough tips, much less energy.", monthly:-200, frame:"Role model",
+    {voice:["sem","Didn't notice any change in the tips. Good choice."], k:"Smaller model, weekly", d:"Good enough tips, much less energy.", monthly:-200, frame:"Role model",
      out:"Users don't notice the difference. Your bill does."},
-    {k:"Move to green hosting", d:"Same model, on a provider running on renewable energy.", monthly:200, trust:4, frame:"Role model",
+    {voice:["sem","You moved to green hosting? I'm sharing that with my climate group."], k:"Move to green hosting", d:"Same model, on a provider running on renewable energy.", monthly:200, trust:4, frame:"Role model",
      out:"A bit more expensive. It's in your next pitch deck."}],
    echo:"The International Energy Agency expects data-centre electricity use to more than double, from about 415 TWh in 2024 to about 945 TWh in 2030, mainly because of AI.",
    src:"IEA, Energy and AI (2025)"}
@@ -304,7 +305,16 @@ const PEOPLE = {
   sanne:   {n:"Sanne", r:"investor", c:"#0B6E4F"},
   bank:    {n:"Your bank", r:"", c:"#9A1B10", cls:"bank"},
   press:   {n:"Journalist", r:"The Daily Feed", c:"#1D4ED8"},
-  watchdog:{n:"Privacy watchdog", r:"", c:"#9A1B10", cls:"bank"}
+  watchdog:{n:"Privacy watchdog", r:"", c:"#9A1B10", cls:"bank"},
+  // the people your choices touch: they message you directly
+  kim:  {n:"Kim", r:"user, 21", c:"#0E7490", cls:"user"},
+  lotte:{n:"Lotte", r:"user, 19", c:"#BE185D", cls:"user"},
+  yara: {n:"Yara", r:"user, 20", c:"#7C3AED", cls:"user"},
+  samir:{n:"Samir", r:"blind user, 24", c:"#1D4ED8", cls:"user"},
+  emma: {n:"Emma", r:"trial user, 22", c:"#B45309", cls:"user"},
+  joris:{n:"Joris", r:"follower, 18", c:"#0F766E", cls:"user"},
+  noor: {n:"Noor", r:"customer, 23", c:"#9D174D", cls:"user"},
+  sem:  {n:"Sem", r:"student, 20", c:"#15803D", cls:"user"}
 };
 const REDUCED = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 const PRICE = 9.99, PREMIUM = 0.05, COSTS = 1500, MAXM = MONTHS.length, INTEREST = 0.05, DEBT_LIMIT = 10000, TLIMIT = 40;
@@ -344,6 +354,8 @@ function step(i){
   S.trust = clamp(S.trust + (o.trust || 0), 0, 100);
   S.risk = clamp(S.risk + (o.risk || 0), 0, 100);
   if (o.flag){ S.flags.push(o.flag); S.flagAt[o.flag] = S.m; }
+  const lost = !!o.gamble && Math.random() < o.gamble.p;  // some honest choices are a real gamble
+  if (lost) S.users *= 1 + o.gamble.users / 100;
   S.frames[o.frame]++;
   S.picks.push({m:S.m + 1, lens:d.lens, k:o.k, frame:o.frame, flag:o.flag || null});
   // 2. a month of business
@@ -376,7 +388,7 @@ function step(i){
   if (g){ const hit = g.test(S); (hit ? g.ok : g.bad)(S); S.goals.push(hit); events.push({type:hit ? "goal" : "goalbad", head:hit ? g.win : g.lose, text:""}); }
   S.news.push(...events.map(e => ({...e, m:S.m + 1})));
   if (S.cash < -DEBT_LIMIT){ S.bankrupt = true; events.push({type:"bankrupt", head:"FitPal is bankrupt.", text:`Your debt passed ${eur(DEBT_LIMIT)}. We are closing the account in month ${S.m + 1}.`}); }
-  return {d, o, before, revenue, events, digging};
+  return {d, o, before, revenue, events, digging, lost};
 }
 
 // ---------- the chat on screen ----------
@@ -438,6 +450,8 @@ async function showMonth(){
   hud(); goalBar();
   sys(`Month ${S.m + 1} of ${MAXM}<span class="lens" style="background:${LENS[d.lens].c}">${d.lens}</span>`, "day");
   for (const [k, t] of CHAT[S.m]) await say(k, esc(t));
+  // money pressure: makes cutting a corner tempting when cash is tight
+  if (S.cash >= 0 && S.cash < COSTS * 2) await say("daan", `Reality check: we have ${eur(S.cash)} left and ${eur(COSTS + Math.max(S.monthly, 0))} in costs every month. One bad month and we're in debt.`);
   busy = false;
   composer(`${S.cash < 0 ? `<div class="warn"><b>You are ${eur(-S.cash)} in debt.</b> 5% interest a month. Past €10,000 FitPal goes bankrupt.</div>` : ""}
     <div class="prompt"><span>Your reply</span><span>40 seconds, or Daan replies for you</span></div>
@@ -461,10 +475,13 @@ function change(label, now, was, fmt){
   return `<span class="${cls}">${label} ${sign}${fmt(Math.abs(dlt))}</span>`;
 }
 
-async function play({d, o, before, revenue, events, digging}, late){
+async function play({d, o, before, revenue, events, digging, lost}, late){
   if (late) await say("daan", "Too slow. I answered for you.", 500);
   mine(o.k, o.d, late);
   await say(o.frame === "Results" ? "daan" : "priya", esc(o.out));
+  if (lost) await say(o.gamble.who, esc(o.gamble.text));
+  else if (o.push) await say(o.push[0], esc(o.push[1]));
+  if (o.voice){ sys("New message from someone who uses FitPal", "quiet"); await say(o.voice[0], esc(o.voice[1]), 900); }
   // the month in numbers
   const news = events.filter(e => e.type === "news");
   if (o.flag) sys(`<b>New secret.</b> Buried until month ${S.m + 1 + HIDE}. After that, the higher your risk, the higher the chance it comes out.`, "secret");
