@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Every page carries <meta name="robots" content="noindex, nofollow">.
+# Crawling stays allowed on purpose: search engines must be able to read that tag to drop pages they already indexed.
