@@ -539,7 +539,7 @@ if (!reduce) startLoop();
 if (reduce) setTimeout(() => { size(); burst(W * .3, H * .25); burst(W * .7, H * .2); for (let k = 0; k < 40; k++) for (const p of parts) { p.x += p.vx; p.y += p.vy; } cx.globalCompositeOperation = "lighter"; for (const p of parts) { cx.fillStyle = p.c; cx.globalAlpha = .7; cx.beginPath(); cx.arc(p.x, p.y, 1.8, 0, 7); cx.fill(); } }, 100);
 
 /* RSVP: saved in a Google Sheet through a Google Apps Script web app (see apps-script.gs) */
-const SHEET_URL = ""; // paste the web app URL from Apps Script here
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbwxvT1eMtbeakpakEIv6gHwM7MnXApcgUihaibxCNtuIFvk5-YqrHI76ajghnTmKkM/exec";
 const form = $("rsvp"), status = $("status"), list = $("guests"), count = $("count");
 let rows = [];
 let gid = "";
