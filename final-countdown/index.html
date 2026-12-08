@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Final Countdown</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Jost:wght@400;500;600&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: feestelijk, warm, een beetje geheimzinnig: een avond hoog boven de stad.
+   IDEA: een lift naar de 15e verdieping; de deuren gaan open en je staat voor het raam.
+   PICTURE: Amsterdamse nachtskyline over het IJ, rechts het EYE en de A'DAM Toren, vuurwerk erboven.
+   COLOUR and TYPE: nacht-violet, champagnegoud, vuurwerkroze; Syne voor koppen, DM Sans voor tekst.
+   LAYOUT: liftscherm vol beeld, daarna skyline met klok erop, één rustige kolom voor de RSVP. */
+:root{color-scheme:dark;--bg:#1c0b16;--bg2:#3b1430;--ink:#fff4f7;--mute:#e9bccd;--gold:#e8c27e;--gold2:#f8e3b0;--pink:#ff6fa6;--blush:#f7b6cc;--line:rgba(232,194,126,.32);--goldtext:linear-gradient(180deg,#fff0c9 0%,#e8c27e 45%,#b88a3e 70%,#f3d79a 100%)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:500}
+button,input,select,textarea{font:inherit}
+/* Lift: stalen liftdeuren in de hal, daarna deuren schermvullend, rit, deuren open op het uitzicht */
+:root{--steel:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,transparent 1px 4px),linear-gradient(90deg,#a8706a,#f3cfc2 34%,#dba59a 62%,#9a6159)}
+#lift{position:fixed;inset:0;z-index:20;transition:visibility 0s 1.6s}
+#lift.gone{visibility:hidden}
+.hall{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 16px;text-align:center;background:linear-gradient(#3b1430 0%,#1c0b16 78%,#120710 78%,#0a0409 100%);transition:opacity .5s .45s}
+#lift.go .hall{opacity:0;pointer-events:none}
+.hall p.hey{margin:0;color:var(--mute);font-size:18px}
+.hall h1{font-size:clamp(48px,12vw,96px);line-height:1.02;margin:6px 0 28px;text-wrap:balance}
+.hall h1 span{font-style:italic;background:var(--goldtext);-webkit-background-clip:text;background-clip:text;color:transparent}
+.elev{position:relative;display:flex;flex-direction:column;align-items:center;margin:0 0 16px;transition:transform 1s cubic-bezier(.6,0,.2,1)}
+#lift.go .elev{transform:scale(2.4)}
+.disp,.ind{display:flex;align-items:center;gap:8px;background:#140810;border:1.5px solid var(--gold);border-radius:6px;color:var(--gold2);font:600 20px "Bodoni Moda",Georgia,serif;text-shadow:0 0 10px rgba(232,194,126,.7)}
+.disp{padding:3px 14px;margin-bottom:8px}
+.frame{position:relative;height:clamp(190px,36vh,300px);aspect-ratio:3/4.1;padding:9px 9px 0;background:linear-gradient(90deg,#5e5c72,#bdbbcc 50%,#5e5c72);border-radius:4px 4px 0 0;display:flex;gap:2px;box-shadow:0 24px 50px rgba(0,0,0,.55)}
+.frame .d{flex:1;background:var(--steel)}
+.frame::after{content:"";position:absolute;left:-14px;right:-14px;bottom:-6px;height:6px;background:#8e8ca2;border-radius:2px}
+.call{position:absolute;left:calc(100% + 16px);top:56%;width:44px;height:68px;border-radius:6px;background:var(--steel);border:1px solid #5b5970;display:grid;place-items:center;cursor:pointer;padding:0}
+.call span{width:22px;height:22px;border-radius:50%;background:#2a2342;border:2px solid #e8c27e;box-shadow:0 0 12px rgba(246,210,122,.9);animation:pulse 1.4s ease-in-out infinite alternate}
+@keyframes pulse{to{box-shadow:0 0 22px rgba(255,93,143,.9)}}
+.call:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.fs{position:absolute;inset:0;z-index:1;pointer-events:none}
+.fs .d{position:absolute;top:0;bottom:0;width:50%;background:var(--steel);transition:transform 1.4s cubic-bezier(.7,0,.2,1)}
+.fs .d.l{left:0;box-shadow:inset -2px 0 0 #3a3850}.fs .d.r{right:0;box-shadow:inset 2px 0 0 #3a3850}
+.fs .d::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,240,220,.18) 45%,transparent 60%)}
+#lift.open .fs .d.l{transform:translateX(-100%)}#lift.open .fs .d.r{transform:translateX(100%)}
+.ind{position:absolute;top:max(18px,4vh);left:50%;transform:translateX(-50%);z-index:2;padding:6px 18px;font-size:34px;transition:opacity .3s}
+#lift.open .ind{opacity:0}
+.arr{font-size:.7em;transition:opacity .2s}
+#lift.riding .arr{animation:blink .5s steps(2) infinite}
+@keyframes blink{50%{opacity:.2}}
+#lift.riding .fs{animation:rumble .14s linear infinite}
+@keyframes rumble{50%{transform:translateY(1px)}}
+.rmsg{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);width:min(88vw,680px);margin:0;text-align:center;font:600 clamp(24px,4.6vw,42px)/1.2 "Bodoni Moda",Georgia,serif;color:#fff;text-shadow:0 2px 20px rgba(10,6,24,.75);text-wrap:balance;opacity:0;transition:opacity .8s;pointer-events:none}
+#lift.go .rmsg{opacity:1;transition-delay:1s}
+#lift.open .rmsg{opacity:0;transition-delay:0s}
+#lift.fade .rmsg{opacity:0}
+@media(max-width:600px){.call{left:calc(100% + 10px)}}
+.btn{appearance:none;border:0;border-radius:999px;background:linear-gradient(135deg,#f8e3b0,#e8c27e 45%,#c99a4f);color:#2a0d1f;font-weight:600;font-size:16px;letter-spacing:.04em;padding:15px 34px;min-height:48px;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(255,111,166,.35)}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,.choice input:focus-visible+span{outline:3px solid var(--pink);outline-offset:3px}
+.hint{display:block;margin-top:14px;color:var(--mute);font-size:14px}
+/* Scene */
+.hero{position:relative;min-height:min(100svh,860px);display:flex;flex-direction:column;justify-content:flex-start;overflow:hidden;background:radial-gradient(120% 80% at 70% 100%,#6a1f52 0%,var(--bg2) 45%,var(--bg) 100%)}
+#fw{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.sky{position:absolute;left:0;right:0;bottom:0;width:100%;height:auto;display:block}
+.top{position:relative;z-index:2;text-align:center;padding:clamp(36px,7vh,80px) 16px 0}
+.top .tag{color:var(--blush);font-weight:500;letter-spacing:.08em;font-size:15px}
+.top h1{font-family:Unbounded,Jost,system-ui,sans-serif;font-size:clamp(40px,9vw,100px);line-height:1;letter-spacing:-.02em;margin:10px 0 8px;text-wrap:balance;font-weight:700;background:var(--goldtext);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 24px rgba(255,111,166,.35))}
+.top .sub{color:var(--mute);font-size:clamp(16px,2.2vw,19px);margin:0}
+.clock{display:flex;justify-content:center;gap:clamp(8px,2vw,18px);margin:28px auto 0;flex-wrap:wrap}
+.cell{background:rgba(28,11,22,.55);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:4px;padding:12px 6px 8px;width:clamp(72px,18vw,118px)}
+.num{display:block;background:var(--goldtext);-webkit-background-clip:text;background-clip:text;font-size:clamp(32px,7vw,58px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums;color:var(--gold)}
+.lab{display:block;font-size:13px;color:var(--mute);margin-top:6px}
+.music{position:fixed;right:16px;bottom:16px;z-index:30;display:none;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(246,210,122,.5);background:rgba(28,11,22,.85);backdrop-filter:blur(6px);color:var(--gold);font-weight:700;cursor:pointer}
+.music.show{display:inline-flex}.music:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.eq{display:inline-flex;gap:2px;align-items:flex-end;height:14px}.eq i{width:3px;background:currentColor;height:40%}
+.playing .eq i{animation:eq .6s ease-in-out infinite alternate}.playing .eq i:nth-child(2){animation-delay:.2s}.playing .eq i:nth-child(3){animation-delay:.4s}
+@keyframes eq{to{height:100%}}
+.last{margin:4px 0 6px;color:var(--pink);font-style:italic;font:600 clamp(18px,3vw,24px)/1.2 "Bodoni Moda",Georgia,serif}
+.sill{position:absolute;left:0;right:0;bottom:0;width:100%;height:clamp(96px,14vw,150px);z-index:1;pointer-events:none}
+.clink{transform-origin:731px 14px;animation:twinkle 1.6s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.35;transform:scale(.8)}}
+.swipe{margin:16px 0 0;color:var(--mute);font-size:14px}
+.hero{touch-action:pan-y;cursor:crosshair}
+.yt{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:22px;padding:0 22px;border:1px solid var(--gold);border-radius:999px;color:var(--gold2);text-decoration:none;font-weight:500;letter-spacing:.04em;background:rgba(28,11,22,.45);backdrop-filter:blur(6px);transition:background .2s}
+.yt:hover{background:rgba(255,111,166,.25)}
+.yt:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.done{font:600 clamp(32px,7vw,60px)/1.05 "Bodoni Moda",Georgia,serif;color:var(--gold)}
+/* Info + RSVP */
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:640px;margin:0 auto}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 40px;padding:0;list-style:none}
+.facts li{border-top:1px solid var(--gold);padding-top:10px}
+.facts b{display:block;font-size:17px}.facts span{color:var(--mute);font-size:14px}
+h2{font-size:clamp(30px,5vw,42px);line-height:1.05;margin:0 0 6px}
+.lead{color:var(--mute);margin:0 0 24px}
+form{display:grid;gap:18px}
+label.f{display:grid;gap:6px;font-weight:500}
+input[type=text],textarea{width:100%;font-size:16px;padding:12px 14px;min-height:48px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink)}
+textarea{min-height:84px;resize:vertical}
+fieldset{border:0;padding:0;margin:0}legend{font-weight:500;margin-bottom:8px}
+.choices{display:flex;gap:10px;flex-wrap:wrap}
+.choice{position:relative}
+.choice input{position:absolute;opacity:0}
+.choice span{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:999px;border:1px solid var(--line);cursor:pointer;background:rgba(255,255,255,.04)}
+.choice input:checked+span{background:var(--pink);border-color:var(--pink);color:#fff;font-weight:700}
+.status{min-height:1.5em;color:var(--gold);margin:0}
+.list{margin-top:44px}
+.list h3{font:600 22px "Bodoni Moda",Georgia,serif;margin:0 0 4px}
+.count{color:var(--mute);font-size:14px;margin:0 0 14px}
+.guests{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.guests li{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03)}
+.guests .who{font-weight:700}.guests .what{color:var(--mute);font-size:14px;text-align:right}
+.guests .m{color:var(--gold);font-weight:500;font-size:13px;margin-left:6px}
+.empty{color:var(--mute);font-style:italic}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:0 16px 40px}
+@media(max-width:600px){.facts{grid-template-columns:1fr}.cell{width:calc(25% - 8px)}.clock{gap:8px;flex-wrap:nowrap;padding:0 4px}}
+@media(prefers-reduced-motion:reduce){.fs .d,.hall,.elev,#lift{transition:none}.call span,#lift.riding .fs{animation:none}.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<div id="lift" role="dialog" aria-modal="true" aria-labelledby="inv">
+  <div class="fs" aria-hidden="true"><div class="d l"></div><div class="d r"></div></div>
+  <p class="rmsg" id="rmsg" aria-live="polite">We are moving to Haarlem, so we are hosting a final party to say goodbye to our penthouse and hello to 2027.</p>
+  <div class="ind" aria-live="polite"><span class="arr" aria-hidden="true">▲</span><b id="fl">0</b></div>
+  <div class="hall">
+    <p class="hey">Hey you,</p>
+    <h1 id="inv">You're <span>invited.</span></h1>
+    <button class="btn" id="enter">Come on up</button>
+    <span class="hint">Sound on · Awisa &amp; Erik invite you</span>
+  </div>
+</div>
+
+<main>
+<section class="hero" aria-label="Countdown to midnight">
+  <canvas id="fw" aria-hidden="true"></canvas>
+  <div class="top">
+    <div class="tag">Hosted by Awisa &amp; Erik · New Year's Eve 2026</div>
+    <h1>Final Countdown</h1>
+    <p class="last">The very last time at this location.</p>
+    <div class="clock" id="clock" aria-live="off">
+      <div class="cell"><span class="num" id="d">0</span><span class="lab">days</span></div>
+      <div class="cell"><span class="num" id="h">00</span><span class="lab">hours</span></div>
+      <div class="cell"><span class="num" id="m">00</span><span class="lab">min</span></div>
+      <div class="cell"><span class="num" id="s">00</span><span class="lab">sec</span></div>
+    </div>
+    <a class="yt" id="yt" href="https://www.youtube.com/watch?v=9jK-NcRmVcw">▶ Watch the official video</a>
+  </div>
+  <svg class="sky" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="wat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a1838"/><stop offset="1" stop-color="#150810"/></linearGradient>
+      <linearGradient id="bld" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d1834"/><stop offset="1" stop-color="#1d0b18"/></linearGradient>
+      <linearGradient id="eye" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbf7ff"/><stop offset="1" stop-color="#b8acd8"/></linearGradient>
+      <pattern id="win" width="14" height="16" patternUnits="userSpaceOnUse"><rect x="3" y="4" width="5" height="7" fill="#e8c27e" opacity=".55"/></pattern>
+      <linearGradient id="adam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a1426"/><stop offset=".6" stop-color="#3a1c35"/><stop offset="1" stop-color="#1c0b18"/></linearGradient>
+      <linearGradient id="ring" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff5d5d"/><stop offset=".5" stop-color="#ffb070"/><stop offset="1" stop-color="#ff5d8f"/></linearGradient>
+      <radialGradient id="halo"><stop offset="0" stop-color="#ff7a6b" stop-opacity=".35"/><stop offset="1" stop-color="#ff7a6b" stop-opacity="0"/></radialGradient>
+      <pattern id="gwin2" width="5" height="6" patternUnits="userSpaceOnUse"><rect x="0" y="0" width="5" height="1" fill="#0f1528"/><rect x="0" y="0" width="1" height="6" fill="#0f1528" opacity=".6"/></pattern>
+      <pattern id="gwin" width="8" height="7" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="6" height="4" fill="#ffd98a" opacity=".5"/></pattern>
+      <pattern id="bal" width="10" height="9" patternUnits="userSpaceOnUse"><rect x="0" y="6" width="10" height="2" fill="#8d8aa8"/><rect x="2" y="1" width="5" height="4" fill="#e8c27e" opacity=".35"/></pattern>
+      <g id="city">
+        <!-- verre stad -->
+        <path d="M0 300V262h40v-8h60v14h50v-20h70v12h60v-6h90v18h80v-10h60v20h200v-22h80v16h90v-14h120v10h100V300z" fill="#260f22"/>
+        <!-- Centraal Station: lang gebouw met twee torens -->
+        <g fill="#3b1834">
+          <rect x="250" y="262" width="210" height="38"/>
+          <rect x="318" y="226" width="16" height="40"/><rect x="376" y="226" width="16" height="40"/>
+          <path d="M316 226l9-12 9 12zM374 226l9-12 9 12z"/>
+          <path d="M296 262q59-26 118 0z"/>
+        </g>
+        <g fill="#e8c27e" opacity=".55"><rect x="262" y="272" width="6" height="10" rx="3"/><rect x="278" y="272" width="6" height="10" rx="3"/><rect x="294" y="272" width="6" height="10" rx="3"/><rect x="420" y="272" width="6" height="10" rx="3"/><rect x="436" y="272" width="6" height="10" rx="3"/><rect x="321" y="234" width="4" height="6"/><rect x="379" y="234" width="4" height="6"/><circle cx="326" cy="250" r="3"/><circle cx="384" cy="250" r="3"/></g>
+        <!-- Westertoren met kroon -->
+        <g fill="#3f1a3a">
+          <rect x="488" y="210" width="22" height="90"/><rect x="491" y="178" width="16" height="34"/><rect x="494" y="156" width="10" height="24"/>
+          <path d="M492 156q7-14 14 0z"/><path d="M499 142l1-30 1 30z"/>
+        </g>
+        <circle cx="499" cy="150" r="4" fill="#e8c27e"/>
+        <rect x="496" y="186" width="6" height="8" fill="#e8c27e" opacity=".6"/>
+        <!-- grachtenpanden (door script gevuld) -->
+        <g id="houses"></g>
+        <!-- EYE Filmmuseum: witte wig met punt naar links -->
+        <path d="M560 292L600 286L700 262L790 236L840 228L858 300L560 300Z" fill="url(#eye)"/>
+        <path d="M560 292L600 286L700 262L790 236L840 228L835 244L700 278Z" fill="#ffffff"/>
+        <path d="M560 292L700 278L835 244L858 300L600 300Z" fill="#cfc6e6" opacity=".55"/>
+        <path d="M600 300L620 290L840 284L858 300Z" fill="#ffd98a" opacity=".75"/>
+        <!-- A'DAM Toren: donker glas, raster van lichtjes, breed uitkijkdek, LED-band, mast -->
+        <ellipse cx="934" cy="70" rx="90" ry="34" fill="url(#halo)"/>
+        <rect x="900" y="100" width="70" height="200" fill="url(#adam)"/>
+        <rect x="900" y="104" width="70" height="192" fill="url(#gwin2)"/>
+        <rect x="900" y="104" width="70" height="192" fill="url(#gwin)" opacity=".55"/>
+        <rect x="900" y="176" width="70" height="3" fill="#0f1528"/>
+        <rect x="900" y="236" width="70" height="3" fill="#0f1528"/>
+        <rect x="933" y="104" width="2" height="192" fill="#0f1528" opacity=".7"/>
+        <rect x="900" y="100" width="12" height="200" fill="#ffffff" opacity=".06"/>
+        <path d="M944 258L1004 258L1014 300L934 300Z" fill="#ece8f6"/>
+        <path d="M944 258L1004 258L1006 266L946 266Z" fill="#ffd98a" opacity=".6"/>
+        <rect x="904" y="88" width="62" height="12" fill="#1a2440"/>
+        <rect x="904" y="90" width="62" height="5" fill="#ffd98a" opacity=".45"/>
+        <rect x="874" y="72" width="122" height="16" rx="2" fill="#2a2f55"/>
+        <rect x="874" y="79" width="122" height="7" rx="2" fill="url(#ring)"><animate attributeName="opacity" values="1;.75;1" dur="3s" repeatCount="indefinite"/></rect>
+        <rect x="874" y="72" width="122" height="2" fill="#f2eefb"/>
+        <path d="M874 80l-16 14" stroke="#d9d4ea" stroke-width="1.5"/><rect x="852" y="94" width="10" height="3" fill="#ff5d8f"/>
+        <rect x="898" y="62" width="74" height="10" fill="#d9d4ea"/>
+        <rect x="898" y="64" width="74" height="4" fill="#ffd98a" opacity=".5"/>
+        <rect x="914" y="52" width="40" height="10" fill="#b9b2d4"/>
+        <path d="M924 52l4-8h16l4 8z" fill="#9a93b8"/>
+        <rect x="933" y="10" width="3" height="34" fill="#d9d4ea"/>
+        <circle cx="934.5" cy="10" r="3.5" fill="#ff3b4f"><animate attributeName="opacity" values="1;.3;1" dur="1.6s" repeatCount="indefinite"/></circle>
+        <!-- tweede woontoren -->
+        <rect x="1040" y="132" width="78" height="168" fill="#3b3a5c"/>
+        <rect x="1040" y="136" width="78" height="164" fill="url(#bal)"/>
+        <rect x="1118" y="132" width="8" height="168" fill="#2a2946"/>
+        <rect x="1126" y="250" width="74" height="50" fill="url(#bld)"/>
+        <rect x="1126" y="250" width="74" height="50" fill="url(#gwin)" opacity=".6"/>
+        <!-- kade-lantaarns -->
+        <g fill="#ffd98a"><circle cx="560" cy="296" r="2"/><circle cx="880" cy="292" r="2"/><circle cx="1020" cy="294" r="2"/><circle cx="1160" cy="296" r="2"/></g>
+      </g>
+    </defs>
+    <rect x="0" y="300" width="1200" height="120" fill="url(#wat)"/>
+    <use href="#city"/>
+    <g transform="translate(0 600) scale(1 -1)" opacity=".22"><use href="#city"/></g>
+    <g class="pont"><path d="M0 0h70l-8 8H8z" fill="#e9e4f5"/><rect x="20" y="-8" width="30" height="8" fill="#cfc6e6"/><g fill="#ffd98a"><circle cx="26" cy="-4" r="1.6"/><circle cx="35" cy="-4" r="1.6"/><circle cx="44" cy="-4" r="1.6"/></g><animateTransform attributeName="transform" type="translate" values="420 318;700 326;420 318" dur="60s" repeatCount="indefinite"/></g>
+    <g fill="#e8c27e" opacity=".35"><rect x="120" y="330" width="60" height="2"/><rect x="420" y="352" width="90" height="2"/><rect x="950" y="340" width="50" height="2"/><rect x="820" y="370" width="110" height="2"/></g>
+  </svg>
+  <svg class="sill" viewBox="0 0 1200 140" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <radialGradient id="bol" cx=".38" cy=".35" r=".7"><stop offset="0" stop-color="#d8954c"/><stop offset=".6" stop-color="#a8622a"/><stop offset="1" stop-color="#6e3a16"/></radialGradient>
+      <linearGradient id="fiz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2b8"/><stop offset="1" stop-color="#e8b53e"/></linearGradient>
+      <linearGradient id="ledge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2d5e"/><stop offset="1" stop-color="#140d29"/></linearGradient>
+      <g id="flute">
+        <path d="M-13 -96Q-15 -60 -5 -40Q-2 -34 -2 -28V-6Q-2 -2 -14 0H14Q2 -2 2 -6V-28Q2 -34 5 -40Q15 -60 13 -96Z" fill="rgba(255,255,255,.14)" stroke="rgba(255,255,255,.7)" stroke-width="1.5"/>
+        <path d="M-12.5 -80Q-13 -58 -5 -42Q-2 -37 0 -36Q2 -37 5 -42Q13 -58 12.5 -80Z" fill="url(#fiz)" opacity=".92"/>
+        <g fill="#fff"><circle cx="-3" cy="-50" r="1.2"/><circle cx="2" cy="-60" r="1"/><circle cx="-4" cy="-68" r="1.3"/><circle cx="4" cy="-72" r=".9"/></g>
+        <path d="M-9 -92Q-11 -70 -6 -50" stroke="rgba(255,255,255,.5)" stroke-width="2" fill="none"/>
+      </g>
+    </defs>
+    <rect x="0" y="108" width="1200" height="32" fill="url(#ledge)"/>
+    <rect x="0" y="108" width="1200" height="2" fill="#6b5a9a"/>
+    <!-- schaal oliebollen met poedersuiker -->
+    <ellipse cx="470" cy="110" rx="100" ry="10" fill="#0a0618" opacity=".5"/>
+    <path d="M370 100Q470 122 570 100L560 108Q470 120 380 108Z" fill="#efeaf8"/>
+    <ellipse cx="470" cy="100" rx="100" ry="10" fill="#fbf8ff"/>
+    <g>
+      <circle cx="418" cy="84" r="20" fill="url(#bol)"/><circle cx="458" cy="88" r="21" fill="url(#bol)"/><circle cx="500" cy="85" r="20" fill="url(#bol)"/><circle cx="532" cy="90" r="17" fill="url(#bol)"/>
+      <circle cx="440" cy="60" r="20" fill="url(#bol)"/><circle cx="480" cy="62" r="20" fill="url(#bol)"/><circle cx="462" cy="40" r="18" fill="url(#bol)"/>
+      <g fill="#fff" opacity=".92">
+        <path d="M402 76q8-10 18-8q10-2 16 8q-8-3-14 1q-10-4-20-1z"/><path d="M444 79q8-9 16-7q10-1 15 8q-7-3-14 1q-9-4-17-2z"/><path d="M486 75q8-9 15-7q10-1 15 8q-8-3-14 1q-8-4-16-2z"/>
+        <path d="M426 52q7-9 15-7q9-1 14 7q-7-3-13 1q-8-4-16-1z"/><path d="M466 54q8-9 15-7q9-1 14 7q-7-3-13 1q-8-4-16-1z"/><path d="M450 33q6-8 13-6q8-1 12 6q-6-3-12 1q-7-3-13-1z"/>
+        <circle cx="520" cy="80" r="1.5"/><circle cx="430" cy="70" r="1.2"/><circle cx="470" cy="47" r="1.2"/><circle cx="455" cy="75" r="1.1"/><circle cx="498" cy="70" r="1.3"/>
+      </g>
+    </g>
+    <!-- twee champagneglazen die proosten -->
+    <ellipse cx="730" cy="110" rx="70" ry="6" fill="#0a0618" opacity=".5"/>
+    <use href="#flute" transform="translate(700 108) rotate(-11)"/>
+    <use href="#flute" transform="translate(762 108) rotate(11)"/>
+    <g fill="#e8c27e" class="clink"><path d="M731 2l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/><circle cx="716" cy="10" r="2"/><circle cx="748" cy="6" r="1.6"/></g>
+  </svg>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <ul class="facts">
+      <li><b>31 December, 20:00</b><span>New Year's Eve</span></li>
+      <li><b>15th floor</b><span>View over the IJ</span></li>
+      <li><b>Ertskade 230</b><span>Amsterdam, at Awisa &amp; Erik's</span></li>
+    </ul>
+
+    <h2>Are you in?</h2>
+    <p class="lead">Let us know, so we know how many glasses to fill.</p>
+
+    <form id="rsvp" novalidate>
+      <label class="f">Your name
+        <input type="text" id="name" autocomplete="name" required maxlength="60" placeholder="Your name">
+      </label>
+      <fieldset>
+        <legend>Are you coming?</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="go" value="ja" checked><span>Yes, count me in</span></label>
+          <label class="choice"><input type="radio" name="go" value="nee"><span>Sadly not</span></label>
+        </div>
+      </fieldset>
+      <label class="f">What are you bringing? <span style="color:var(--mute);font-weight:400">(optional)</span>
+        <textarea id="bring" maxlength="140" placeholder="Bubbles, oliebollen, a playlist..."></textarea>
+      </label>
+      <div><button class="btn" type="submit">Send RSVP</button></div>
+      <p class="status" id="status" role="status"></p>
+    </form>
+
+    <div class="list">
+      <h3>Who's coming</h3>
+      <p class="count" id="count">Loading the list...</p>
+      <ul class="guests" id="guests"></ul>
+    </div>
+  </div>
+</section>
+<footer>Final Countdown · New Year's Eve 2026</footer>
+</main>
+<button class="music" id="music" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span id="mlab">Music on</span></button>
+
+<script>
+{
+const TARGET = new Date("2027-01-01T00:00:00+01:00").getTime();
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = id => document.getElementById(id);
+/* grachtenpanden met trap-, hals-, klok- en tuitgevels */
+{
+  const COL = ["#4a2242", "#3a1a36", "#52244a", "#341a33", "#46203f", "#3d1c37"];
+  const plan = [[0,34,214,"step"],[34,26,226,"neck"],[60,30,206,"bell"],[90,24,232,"spout"],[114,32,212,"step"],[146,26,222,"bell"],[172,30,200,"neck"],[202,24,228,"spout"],[226,34,216,"step"]];
+  let out = "";
+  plan.forEach(([x, w, top, g], i) => {
+    const r = x + w, m = x + w / 2;
+    let d;
+    if (g === "step") { const s = 9; d = `M${x} 300V${top}h${w*.15}v-${s}h${w*.15}v-${s}h${w*.4}v${s}h${w*.15}v${s}h${w*.15}V300z`; }
+    else if (g === "neck") d = `M${x} 300V${top}h${w*.22}l${w*.06}-${top-top+16}h${w*.06}l${w*.16}-10l${w*.16} 10h${w*.06}l${w*.06} 16h${w*.22}V300z`;
+    else if (g === "bell") d = `M${x} 300V${top}Q${x+w*.12} ${top-10} ${x+w*.3} ${top-12}Q${m} ${top-30} ${x+w*.7} ${top-12}Q${x+w*.88} ${top-10} ${r} ${top}V300z`;
+    else d = `M${x} 300V${top}L${m} ${top-18}L${r} ${top}V300z`;
+    out += `<path d="${d}" fill="${COL[i % COL.length]}"/>`;
+    out += `<rect x="${m-1}" y="${top-(g==="step"?16:g==="spout"?12:14)}" width="2" height="5" fill="#8d82b8"/>`;
+    for (let y = top + 8; y < 288; y += 16) for (let c = 0; c < 2; c++) {
+      const lit = (i * 7 + y + c * 3) % 5 < 3;
+      out += `<rect x="${x + w * (c ? .58 : .18)}" y="${y}" width="${w * .24}" height="9" fill="${lit ? "#e8c27e" : "#1c1538"}" opacity="${lit ? .75 : 1}"/>`;
+    }
+  });
+  document.getElementById("houses").innerHTML = out;
+}
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* Lift */
+const lift = $("lift"), fl = $("fl");
+let up = false;
+const STEP = 0.4;
+let ac = null, master = null;
+const env = (node, t, vol, d) => { node.gain.setValueAtTime(0.0001, t); node.gain.linearRampToValueAtTime(vol, t + 0.012); node.gain.exponentialRampToValueAtTime(0.0001, t + d); };
+const tone = (f, t, d, type, vol, out = master) => {
+  const o = ac.createOscillator(), g = ac.createGain();
+  o.type = type; o.frequency.value = f; env(g, t, vol, d);
+  o.connect(g).connect(out); o.start(t); o.stop(t + d + 0.05);
+};
+const hz = semi => 220 * Math.pow(2, semi / 12);
+const audio = () => {
+  try {
+    if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); master = ac.createGain(); master.gain.value = 0.5; master.connect(ac.destination); }
+    if (ac.state === "suspended") ac.resume();
+    return true;
+  } catch (e) { return false; }
+};
+const blip = (f, d = 0.15, type = "sine", vol = 0.15) => { if (audio()) tone(f, ac.currentTime + 0.01, d, type, vol); };
+const soundtrack = () => {
+  try {
+    if (!audio()) return false;
+    const t0 = ac.currentTime + 0.05, rideEnd = t0 + 15 * STEP;
+    /* opbouwende pad tijdens de liftrit */
+    const lp = ac.createBiquadFilter(); lp.type = "lowpass"; lp.Q.value = 6;
+    lp.frequency.setValueAtTime(250, t0); lp.frequency.exponentialRampToValueAtTime(3200, rideEnd);
+    const pg = ac.createGain(); pg.gain.setValueAtTime(0.0001, t0); pg.gain.exponentialRampToValueAtTime(0.18, rideEnd); pg.gain.exponentialRampToValueAtTime(0.0001, rideEnd + 0.4);
+    lp.connect(pg).connect(master);
+    [0, 7, 12].forEach((s, i) => { [-6, 6].forEach(dt => { const o = ac.createOscillator(); o.type = "sawtooth"; o.frequency.value = hz(s - 12); o.detune.value = dt; o.connect(lp); o.start(t0); o.stop(rideEnd + 0.5); }); });
+    /* één toon per verdieping, steeds hoger */
+    const climb = [0, 3, 7, 10, 12, 15, 19, 22, 24, 27, 31, 34, 36, 39, 43];
+    climb.forEach((s, i) => tone(hz(s - 12), t0 + i * STEP, 0.22, "square", 0.07 + i * 0.003));
+    /* pauken: rollen sneller en harder naar boven */
+    for (let i = 0; i < 15; i++) {
+      const hits = i < 8 ? 1 : i < 12 ? 2 : 4;
+      for (let j = 0; j < hits; j++) {
+        const t = t0 + i * STEP + j * STEP / hits, o = ac.createOscillator(), g = ac.createGain();
+        o.frequency.setValueAtTime(110, t); o.frequency.exponentialRampToValueAtTime(55, t + 0.25); env(g, t, 0.15 + i * 0.03, 0.35);
+        o.connect(g).connect(master); o.start(t); o.stop(t + 0.4);
+      }
+    }
+    /* liftbel */
+    tone(1318.5, rideEnd, 1.2, "sine", 0.22); tone(1046.5, rideEnd + 0.18, 1.4, "sine", 0.2);
+    /* deuren open: grote akkoordklap, bas, bekken */
+    const hit = rideEnd + 0.45;
+    /* synth-fanfare: drie akkoorden omhoog, laatste lang */
+    [[[1, 5, 8, 13], 0, 0.22], [[3, 7, 10, 15], 0.24, 0.22], [[5, 8, 12, 17, 20], 0.48, 2.6]].forEach(([ch, dt, d]) =>
+      ch.forEach(s => { tone(hz(s), hit + dt, d, "sawtooth", 0.06); tone(hz(s) * 1.005, hit + dt, d, "sawtooth", 0.045); tone(hz(s - 24), hit + dt, d, "triangle", 0.05); }));
+    const k = ac.createOscillator(), kg = ac.createGain();
+    k.frequency.setValueAtTime(140, hit); k.frequency.exponentialRampToValueAtTime(38, hit + 0.45); env(kg, hit, 0.9, 0.6);
+    k.connect(kg).connect(master); k.start(hit); k.stop(hit + 0.7);
+    [0.24, 0.48].forEach(dt => { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.setValueAtTime(140, hit + dt); o.frequency.exponentialRampToValueAtTime(38, hit + dt + 0.45); env(g, hit + dt, 0.9, 0.6); o.connect(g).connect(master); o.start(hit + dt); o.stop(hit + dt + 0.7); });
+    const buf = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate), dat = buf.getChannelData(0);
+    for (let i = 0; i < dat.length; i++) dat[i] = Math.random() * 2 - 1;
+    const n = ac.createBufferSource(), hp = ac.createBiquadFilter(), ng = ac.createGain();
+    n.buffer = buf; hp.type = "highpass"; hp.frequency.value = 5000; env(ng, hit + 0.48, 0.25, 1.8);
+    n.connect(hp).connect(ng).connect(master); n.start(hit + 0.48); n.stop(hit + 2.5);
+    return true;
+  } catch (e) { return false; }
+};
+/* feestmuziek: eigen house-loopje, 118 bpm */
+const mBtn = $("music"), mLab = $("mlab");
+let bus = null, noiseBuf = null, playing = false, seqTimer = null, nextT = 0, stepN = 0;
+const BPM = 118, S16 = 60 / BPM / 4;
+const CHORDS = [[5, [0, 3, 7]], [1, [0, 4, 7]], [-4, [0, 4, 7]], [3, [0, 4, 7]]];
+const MELODY = [
+  [[0,17,8],[8,20,4],[12,24,4]], [[0,22,12],[12,20,4]], [[0,24,8],[8,27,4],[12,24,4]], [[0,22,8],[8,19,8]],
+  [[0,17,8],[8,20,4],[12,24,4]], [[0,25,8],[8,24,4],[12,22,4]], [[0,24,6],[6,20,2],[8,22,8]], [[0,19,4],[4,22,4],[8,17,8]]
+];
+const lead = (f, t, d) => {
+  const lp = ac.createBiquadFilter(), g = ac.createGain(), vib = ac.createOscillator(), vg = ac.createGain();
+  lp.type = "lowpass"; lp.frequency.setValueAtTime(600, t); lp.frequency.linearRampToValueAtTime(3200, t + 0.08); lp.frequency.linearRampToValueAtTime(1800, t + d);
+  g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.12, t + 0.03); g.gain.setValueAtTime(0.1, t + d - 0.05); g.gain.exponentialRampToValueAtTime(0.0001, t + d + 0.15);
+  vib.frequency.value = 5.5; vg.gain.value = 6; vib.connect(vg);
+  [-8, 8].forEach(dt => { const o = ac.createOscillator(); o.type = "sawtooth"; o.frequency.value = f; o.detune.value = dt; vg.connect(o.detune); o.connect(lp); o.start(t); o.stop(t + d + 0.2); });
+  vib.start(t + 0.15); vib.stop(t + d + 0.2);
+  lp.connect(g).connect(bus);
+};
+const noise = (t, d, vol, type, f) => {
+  const n = ac.createBufferSource(), fl2 = ac.createBiquadFilter(), g = ac.createGain();
+  n.buffer = noiseBuf; fl2.type = type; fl2.frequency.value = f; env(g, t, vol, d);
+  n.connect(fl2).connect(g).connect(bus); n.start(t); n.stop(t + d + 0.05);
+};
+const playStep = (s, t) => {
+  const b8 = Math.floor(stepN / 16) % 8, bar = b8 % 4, [root, tri] = CHORDS[bar];
+  if (Math.floor(stepN / 128) % 2 === 1) MELODY[b8].forEach(([at, semi, len]) => { if (at === s) lead(hz(semi), t, len * S16); });
+  if (s % 4 === 0) { const k = ac.createOscillator(), g = ac.createGain(); k.frequency.setValueAtTime(130, t); k.frequency.exponentialRampToValueAtTime(42, t + 0.3); env(g, t, 0.8, 0.4); k.connect(g).connect(bus); k.start(t); k.stop(t + 0.45); }
+  if (s % 4 === 2) noise(t, 0.06, 0.18, "highpass", 7000);
+  if (s === 4 || s === 12) { noise(t, 0.32, 0.32, "bandpass", 1600); tone(190, t, 0.12, "triangle", 0.25, bus); }
+  if (s === 0 && bar === 0) noise(t, 1.6, 0.12, "highpass", 6000);
+  /* jaren-80 arena-synth: stuwende achtste-bas, brass-stabs, brede pad */
+  if (s % 2 === 0) { tone(hz(root - 24), t, S16 * 1.8, "sawtooth", 0.12, bus); tone(hz(root - 12), t, S16 * 1.2, "triangle", 0.12, bus); }
+  if (s === 0 || s === 6 || s === 10) tri.forEach(x => { tone(hz(root + x + 12), t, s === 0 ? 0.5 : 0.22, "sawtooth", 0.045, bus); tone(hz(root + x + 12) * 1.006, t, s === 0 ? 0.5 : 0.22, "sawtooth", 0.035, bus); });
+  if (s === 0) tri.forEach(x => { tone(hz(root + x), t, S16 * 15, "sawtooth", 0.02, bus); tone(hz(root + x) * 0.996, t, S16 * 15, "sawtooth", 0.018, bus); });
+  if (s % 2 === 1 && bar % 2 === 1) { const x = tri[(s >> 1) % 3] + 24; tone(hz(root + x), t, 0.14, "square", 0.025, bus); }
+};
+const sched = () => {
+  while (nextT < ac.currentTime + 0.12) { playStep(stepN % 16, nextT); nextT += S16; stepN++; }
+};
+const setMusic = on => {
+  if (on && !audio()) return;
+  if (on) {
+    if (!bus) {
+      const lp = ac.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 5000;
+      bus = ac.createGain(); bus.gain.value = 0.0001; bus.connect(lp).connect(master);
+      noiseBuf = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    }
+    bus.gain.cancelScheduledValues(ac.currentTime); bus.gain.setValueAtTime(Math.max(bus.gain.value, 0.0001), ac.currentTime); bus.gain.exponentialRampToValueAtTime(0.55, ac.currentTime + 1.5);
+    if (!seqTimer) { nextT = ac.currentTime + 0.05; seqTimer = setInterval(sched, 25); }
+  } else if (bus) {
+    bus.gain.cancelScheduledValues(ac.currentTime); bus.gain.setValueAtTime(Math.max(bus.gain.value, 0.0001), ac.currentTime); bus.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + 0.4);
+    setTimeout(() => { if (!playing) { clearInterval(seqTimer); seqTimer = null; } }, 450);
+  }
+  playing = on;
+  mBtn.classList.toggle("playing", on); mBtn.setAttribute("aria-pressed", on); mLab.textContent = on ? "Music off" : "Music on";
+};
+mBtn.addEventListener("click", () => setMusic(!playing));
+$("yt").addEventListener("click", () => { if (playing) setMusic(false); });
+
+/* Lift: roepen, instappen, rit naar 15, deuren open op het uitzicht */
+const ride = () => {
+  soundtrack();
+  lift.classList.add("riding");
+  let n = 0;
+  const step = () => {
+    fl.textContent = ++n;
+    if (n < 15) setTimeout(step, STEP * 1000);
+    else {
+      lift.classList.remove("riding");
+      setTimeout(() => {
+        lift.classList.add("open");
+        if (!reduce) { size(); burst(W * .5, H * .22); burst(W * .25, H * .3); burst(W * .75, H * .26); }
+        mBtn.classList.add("show"); setMusic(true);
+        setTimeout(() => lift.classList.add("fade"), reduce ? 2000 : 2800);
+        setTimeout(() => { lift.classList.add("gone"); document.body.focus(); }, reduce ? 2800 : 3600);
+      }, 450);
+    }
+  };
+  setTimeout(step, STEP * 1000);
+};
+const go = () => {
+  if (up) return; up = true;
+  blip(1046.5, 0.9);
+  lift.classList.add("go");
+  setTimeout(ride, reduce ? 0 : 1000);
+};
+$("enter").addEventListener("click", go);
+
+/* Aftelklok */
+const pad = n => String(n).padStart(2, "0");
+let party = false;
+const tick = () => {
+  const ms = TARGET - Date.now();
+  if (ms <= 0) {
+    if (!party) { party = true; $("clock").innerHTML = '<div class="done">Happy 2027!</div>'; burstRate = 0.12; }
+    return;
+  }
+  const t = Math.floor(ms / 1000);
+  $("d").textContent = Math.floor(t / 86400);
+  $("h").textContent = pad(Math.floor(t / 3600) % 24);
+  $("m").textContent = pad(Math.floor(t / 60) % 60);
+  $("s").textContent = pad(t % 60);
+  if (ms < 60000) burstRate = 0.08;
+};
+tick(); setInterval(tick, 1000);
+
+/* Vuurwerk */
+const cv = $("fw"), cx = cv.getContext("2d");
+const COLS = ["#e8c27e", "#f8e3b0", "#ff6fa6", "#f7b6cc", "#ffffff"];
+let W = 0, H = 0, parts = [], burstRate = 0.03;
+const size = () => { const r = devicePixelRatio || 1; W = cv.clientWidth; H = cv.clientHeight; cv.width = W * r; cv.height = H * r; cx.setTransform(r, 0, 0, r, 0, 0); };
+const ro = new ResizeObserver(size); ro.observe(cv);
+const burst = (x, y, small) => {
+  const c = COLS[Math.floor(Math.random() * COLS.length)], n = small ? 18 + Math.floor(Math.random() * 10) : 46 + Math.floor(Math.random() * 30), sp = (small ? 0.9 : 1.6) + Math.random() * (small ? 1.2 : 2.2);
+  for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2, v = sp * (0.6 + Math.random() * 0.5); parts.push({x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, c}); }
+};
+const loop = () => {
+  cx.globalCompositeOperation = "destination-out"; cx.fillStyle = "rgba(0,0,0,.22)"; cx.fillRect(0, 0, W, H);
+  cx.globalCompositeOperation = "lighter";
+  if (Math.random() < burstRate) burst(W * (0.08 + Math.random() * 0.84), H * (0.08 + Math.random() * 0.38));
+  parts = parts.filter(p => p.life > 0);
+  for (const p of parts) {
+    p.x += p.vx; p.y += p.vy; p.vy += 0.03; p.vx *= 0.985; p.vy *= 0.985; p.life -= 0.012;
+    cx.globalAlpha = Math.max(p.life, 0); cx.fillStyle = p.c; cx.beginPath(); cx.arc(p.x, p.y, 1.8, 0, 7); cx.fill();
+  }
+  cx.globalAlpha = 1;
+  requestAnimationFrame(loop);
+};
+let looping = false;
+const startLoop = () => { if (!looping) { looping = true; requestAnimationFrame(loop); } };
+if (!reduce) startLoop();
+/* veeg of beweeg over de lucht: meer vuurwerk */
+{
+  const hero = document.querySelector(".hero");
+  let last = 0, lx = 0, ly = 0;
+  const spark = (cx0, cy0, big) => {
+    const r = cv.getBoundingClientRect(), x = cx0 - r.left, y = cy0 - r.top;
+    if (x < 0 || y < 0 || x > r.width || y > r.height) return;
+    const now = performance.now();
+    if (!big && now - last < 70) return;
+    if (!big && Math.hypot(x - lx, y - ly) < 18) return;
+    last = now; lx = x; ly = y;
+    startLoop(); burst(x, y, !big);
+  };
+  hero.addEventListener("pointerdown", e => spark(e.clientX, e.clientY, true));
+  hero.addEventListener("pointermove", e => { if (e.pointerType === "mouse") spark(e.clientX, e.clientY, false); });
+  hero.addEventListener("touchmove", e => { const t = e.touches[0]; if (t) spark(t.clientX, t.clientY, false); }, {passive: true});
+}
+if (reduce) setTimeout(() => { size(); burst(W * .3, H * .25); burst(W * .7, H * .2); for (let k = 0; k < 40; k++) for (const p of parts) { p.x += p.vx; p.y += p.vy; } cx.globalCompositeOperation = "lighter"; for (const p of parts) { cx.fillStyle = p.c; cx.globalAlpha = .7; cx.beginPath(); cx.arc(p.x, p.y, 1.8, 0, 7); cx.fill(); } }, 100);
+
+/* RSVP: saved in a Google Sheet through a Google Apps Script web app (see apps-script.gs) */
+const SHEET_URL = ""; // paste the web app URL from Apps Script here
+const form = $("rsvp"), status = $("status"), list = $("guests"), count = $("count");
+let rows = [];
+let gid = "";
+try { gid = localStorage.getItem("fc-id") || ""; if (!gid) { gid = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(36).slice(2)); localStorage.setItem("fc-id", gid); } } catch (e) { gid = String(Date.now()) + Math.random().toString(36).slice(2); }
+try { const saved = JSON.parse(localStorage.getItem("fc-rsvp") || "null"); if (saved) { $("name").value = saved.name || ""; $("bring").value = saved.bring || ""; const r = form.querySelector(`input[value="${saved.go}"]`); if (r) r.checked = true; } } catch (e) {}
+
+const render = () => {
+  const yes = rows.filter(r => r.go === "ja").sort((a, b) => String(a.name).localeCompare(b.name));
+  count.textContent = yes.length ? `${yes.length} coming` : "Nobody yet. Be the first!";
+  list.innerHTML = yes.length
+    ? yes.map(r => `<li><span class="who">${esc(r.name)}</span><span class="what">${esc(r.bring || "")}</span></li>`).join("")
+    : '<li class="empty">The list fills up as people reply.</li>';
+};
+const load = async () => {
+  if (!SHEET_URL) { count.textContent = "The guest list opens soon."; return; }
+  try {
+    const res = await fetch(SHEET_URL, { cache: "no-store" });
+    const data = await res.json();
+    rows = Array.isArray(data.rows) ? data.rows : [];
+    render();
+  } catch (e) { count.textContent = "The guest list could not be loaded right now."; }
+};
+load();
+
+let sending = false;
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  const name = $("name").value.trim(), bring = $("bring").value.trim(), go = form.querySelector("input[name=go]:checked").value;
+  if (!name) { status.textContent = "Please fill in your name."; $("name").focus(); return; }
+  try { localStorage.setItem("fc-rsvp", JSON.stringify({name, bring, go})); } catch (err) {}
+  if (!SHEET_URL) { status.textContent = "Saving doesn't work yet. Please send your answer to Erik by message."; return; }
+  if (sending) return; sending = true;
+  status.textContent = "Sending...";
+  try {
+    const res = await fetch(SHEET_URL, { method: "POST", body: JSON.stringify({ id: gid, name, bring, go }) });
+    const data = await res.json();
+    if (!data.ok) throw new Error("not saved");
+    status.textContent = go === "ja" ? "Great, you're on the list! See you on 31 December at 20:00." : "Too bad! Thanks for letting us know.";
+    if (go === "ja" && !reduce) { burst(W * .5, H * .25); burst(W * .3, H * .3); burst(W * .7, H * .2); }
+    load();
+  } catch (err) {
+    status.textContent = "Something went wrong. Try again, or send your answer by message.";
+  }
+  sending = false;
+});
+}
+</script>
+</body>
+</html>
