@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Final Countdown</title>
+<title>It's the Final Countdown</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Jost:wght@400;500;600&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=IBM+Plex+Mono:wght@400;500;600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: feestelijk, warm, een beetje geheimzinnig: een avond hoog boven de stad.
    IDEA: een lift naar de 15e verdieping; de deuren gaan open en je staat voor het raam.
@@ -17,7 +17,7 @@
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
-h1,h2,.num{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:500}
+h1,h2,.num{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900}
 button,input,select,textarea{font:inherit}
 /* Lift: stalen liftdeuren in de hal, daarna deuren schermvullend, rit, deuren open op het uitzicht */
 :root{--steel:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,transparent 1px 4px),linear-gradient(90deg,#a8706a,#f3cfc2 34%,#dba59a 62%,#9a6159)}
@@ -26,11 +26,11 @@ button,input,select,textarea{font:inherit}
 .hall{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 16px;text-align:center;background:linear-gradient(#3b1430 0%,#1c0b16 78%,#120710 78%,#0a0409 100%);transition:opacity .5s .45s}
 #lift.go .hall{opacity:0;pointer-events:none}
 .hall p.hey{margin:0;color:var(--mute);font-size:18px}
-.hall h1{font-size:clamp(48px,12vw,96px);line-height:1.02;margin:6px 0 28px;text-wrap:balance}
-.hall h1 span{font-style:italic;background:var(--goldtext);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hall h1{font-size:clamp(72px,19vw,150px);line-height:.86;margin:6px 0 28px;text-wrap:balance;text-transform:uppercase;letter-spacing:-.01em}
+.hall h1 span{font-style:normal;background:var(--goldtext);-webkit-background-clip:text;background-clip:text;color:transparent}
 .elev{position:relative;display:flex;flex-direction:column;align-items:center;margin:0 0 16px;transition:transform 1s cubic-bezier(.6,0,.2,1)}
 #lift.go .elev{transform:scale(2.4)}
-.disp,.ind{display:flex;align-items:center;gap:8px;background:#140810;border:1.5px solid var(--gold);border-radius:6px;color:var(--gold2);font:600 20px "Bodoni Moda",Georgia,serif;text-shadow:0 0 10px rgba(232,194,126,.7)}
+.disp,.ind{display:flex;align-items:center;gap:8px;background:#140810;border:1.5px solid var(--gold);border-radius:6px;color:var(--gold2);font:800 20px "Big Shoulders Display",sans-serif;text-shadow:0 0 10px rgba(232,194,126,.7)}
 .disp{padding:3px 14px;margin-bottom:8px}
 .frame{position:relative;height:clamp(190px,36vh,300px);aspect-ratio:3/4.1;padding:9px 9px 0;background:linear-gradient(90deg,#5e5c72,#bdbbcc 50%,#5e5c72);border-radius:4px 4px 0 0;display:flex;gap:2px;box-shadow:0 24px 50px rgba(0,0,0,.55)}
 .frame .d{flex:1;background:var(--steel)}
@@ -51,12 +51,12 @@ button,input,select,textarea{font:inherit}
 @keyframes blink{50%{opacity:.2}}
 #lift.riding .fs{animation:rumble .14s linear infinite}
 @keyframes rumble{50%{transform:translateY(1px)}}
-.rmsg{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);width:min(88vw,680px);margin:0;text-align:center;font:600 clamp(24px,4.6vw,42px)/1.2 "Bodoni Moda",Georgia,serif;color:#fff;text-shadow:0 2px 20px rgba(10,6,24,.75);text-wrap:balance;opacity:0;transition:opacity .8s;pointer-events:none}
+.rmsg{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);width:min(88vw,680px);margin:0;text-align:center;font:800 clamp(30px,6vw,54px)/1.02 "Big Shoulders Display",sans-serif;text-transform:uppercase;letter-spacing:.01em;color:#fff;text-shadow:0 2px 20px rgba(10,6,24,.75);text-wrap:balance;opacity:0;transition:opacity .8s;pointer-events:none}
 #lift.go .rmsg{opacity:1;transition-delay:1s}
 #lift.open .rmsg{opacity:0;transition-delay:0s}
 #lift.fade .rmsg{opacity:0}
 @media(max-width:600px){.call{left:calc(100% + 10px)}}
-.btn{appearance:none;border:0;border-radius:999px;background:linear-gradient(135deg,#f8e3b0,#e8c27e 45%,#c99a4f);color:#2a0d1f;font-weight:600;font-size:16px;letter-spacing:.04em;padding:15px 34px;min-height:48px;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn{appearance:none;border:0;border-radius:999px;background:linear-gradient(135deg,#f8e3b0,#e8c27e 45%,#c99a4f);color:#2a0d1f;font-family:"Big Shoulders Display",sans-serif;font-weight:900;font-size:22px;letter-spacing:.05em;text-transform:uppercase;padding:13px 34px;min-height:48px;cursor:pointer;transition:transform .2s,box-shadow .2s}
 .btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(255,111,166,.35)}
 .btn:focus-visible,input:focus-visible,textarea:focus-visible,.choice input:focus-visible+span{outline:3px solid var(--pink);outline-offset:3px}
 .hint{display:block;margin-top:14px;color:var(--mute);font-size:14px}
@@ -65,19 +65,19 @@ button,input,select,textarea{font:inherit}
 #fw{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .sky{position:absolute;left:0;right:0;bottom:0;width:100%;height:auto;display:block}
 .top{position:relative;z-index:2;text-align:center;padding:clamp(36px,7vh,80px) 16px 0}
-.top .tag{color:var(--blush);font-weight:500;letter-spacing:.08em;font-size:15px}
-.top h1{font-family:Unbounded,Jost,system-ui,sans-serif;font-size:clamp(40px,9vw,100px);line-height:1;letter-spacing:-.02em;margin:10px 0 8px;text-wrap:balance;font-weight:700;background:var(--goldtext);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 24px rgba(255,111,166,.35))}
+.top .tag{color:var(--blush);font:500 12px/1.4 "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase}
+.top h1{font-size:clamp(52px,14vw,84px);line-height:.84;letter-spacing:-.01em;margin:14px 0 14px;text-transform:uppercase;font-weight:900;background:var(--goldtext);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 24px rgba(255,111,166,.35))}
 .top .sub{color:var(--mute);font-size:clamp(16px,2.2vw,19px);margin:0}
 .clock{display:flex;justify-content:center;gap:clamp(8px,2vw,18px);margin:28px auto 0;flex-wrap:wrap}
 .cell{background:rgba(28,11,22,.55);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:4px;padding:12px 6px 8px;width:clamp(72px,18vw,118px)}
-.num{display:block;background:var(--goldtext);-webkit-background-clip:text;background-clip:text;font-size:clamp(32px,7vw,58px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums;color:var(--gold)}
-.lab{display:block;font-size:13px;color:var(--mute);margin-top:6px}
+.num{display:block;background:var(--goldtext);-webkit-background-clip:text;background-clip:text;font-size:clamp(44px,10vw,80px);font-weight:900;line-height:1;font-variant-numeric:tabular-nums;color:var(--gold)}
+.lab{display:block;font:500 11px "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-top:6px}
 .music{position:fixed;right:16px;bottom:16px;z-index:30;display:none;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(246,210,122,.5);background:rgba(28,11,22,.85);backdrop-filter:blur(6px);color:var(--gold);font-weight:700;cursor:pointer}
 .music.show{display:inline-flex}.music:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
 .eq{display:inline-flex;gap:2px;align-items:flex-end;height:14px}.eq i{width:3px;background:currentColor;height:40%}
 .playing .eq i{animation:eq .6s ease-in-out infinite alternate}.playing .eq i:nth-child(2){animation-delay:.2s}.playing .eq i:nth-child(3){animation-delay:.4s}
 @keyframes eq{to{height:100%}}
-.last{margin:4px 0 6px;color:var(--pink);font-style:italic;font:600 clamp(18px,3vw,24px)/1.2 "Bodoni Moda",Georgia,serif}
+.last{margin:4px 0 6px;color:var(--pink);font:600 clamp(14px,2.4vw,18px)/1.3 "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase}
 .sill{position:absolute;left:0;right:0;bottom:0;width:100%;height:clamp(96px,14vw,150px);z-index:1;pointer-events:none}
 .clink{transform-origin:731px 14px;animation:twinkle 1.6s ease-in-out infinite}
 @keyframes twinkle{50%{opacity:.35;transform:scale(.8)}}
@@ -92,14 +92,14 @@ button,input,select,textarea{font:inherit}
 @keyframes nudge{50%{transform:translateY(4px)}}
 @media(max-width:700px){.hint2{display:inline-flex}}
 @media(prefers-reduced-motion:reduce){.hint2,.hint2 span{transition:none;animation:none}}
-.done{font:600 clamp(32px,7vw,60px)/1.05 "Bodoni Moda",Georgia,serif;color:var(--gold)}
+.done{font:900 clamp(44px,10vw,84px)/.9 "Big Shoulders Display",sans-serif;text-transform:uppercase;color:var(--gold)}
 /* Info + RSVP */
 .band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
 .wrap{max-width:640px;margin:0 auto}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 40px;padding:0;list-style:none}
 .facts li{border-top:1px solid var(--gold);padding-top:10px}
-.facts b{display:block;font-size:17px}.facts span{color:var(--mute);font-size:14px}
-h2{font-size:clamp(30px,5vw,42px);line-height:1.05;margin:0 0 6px}
+.facts b{display:block;font:800 clamp(24px,4vw,30px)/1 "Big Shoulders Display",sans-serif;text-transform:uppercase}.facts span{display:block;margin-top:6px;color:var(--mute);font:500 11px "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
+h2{font-size:clamp(48px,9vw,72px);line-height:.88;margin:0 0 12px;text-transform:uppercase;letter-spacing:-.01em}
 .lead.note{margin-top:-12px;font-style:italic;color:var(--blush)}
 .lead{color:var(--mute);margin:0 0 24px}
 form{display:grid;gap:18px}
@@ -114,7 +114,7 @@ fieldset{border:0;padding:0;margin:0}legend{font-weight:500;margin-bottom:8px}
 .choice input:checked+span{background:var(--pink);border-color:var(--pink);color:#fff;font-weight:700}
 .status{min-height:1.5em;color:var(--gold);margin:0}
 .list{margin-top:44px}
-.list h3{font:600 22px "Bodoni Moda",Georgia,serif;margin:0 0 4px}
+.list h3{font:800 30px "Big Shoulders Display",sans-serif;text-transform:uppercase;margin:0 0 4px}
 .count{color:var(--mute);font-size:14px;margin:0 0 14px}
 .guests{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .guests li{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03)}
@@ -145,7 +145,7 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:0 16px 40px}
   <canvas id="fw" aria-hidden="true"></canvas>
   <div class="top">
     <div class="tag">Hosted by Awisa &amp; Erik · New Year's Eve 2026</div>
-    <h1>Final Countdown</h1>
+    <h1><span style="display:block">It's the</span><span style="display:block;font-size:1.78em;margin-left:-.03em">Final</span><span style="display:block">Countdown</span></h1>
     <p class="last">The very last time at this location.</p>
     <div class="clock" id="clock" aria-live="off">
       <div class="cell"><span class="num" id="d">0</span><span class="lab">days</span></div>
